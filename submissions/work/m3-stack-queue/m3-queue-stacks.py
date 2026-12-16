@@ -1,20 +1,22 @@
-
 class MyQueue:
     def __init__(self):
-        self.inbox = []
-        self.outbox = []
+        self.inbox = []    
+        self.outbox = []   
 
     def push(self, x):
         self.inbox.append(x)
 
-    def pop(self):
-        self.peek()
-        return self.outbox.pop()
-
-    def peek(self):
+    def _move(self):
         if not self.outbox:
             while self.inbox:
                 self.outbox.append(self.inbox.pop())
+
+    def pop(self):
+        self._move()
+        return self.outbox.pop()
+
+    def peek(self):
+        self._move()
         return self.outbox[-1]
 
     def empty(self):
